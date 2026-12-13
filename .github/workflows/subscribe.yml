@@ -1,0 +1,65 @@
+name: Deploy email subscriptions
+
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", ".github/workflows/subscribe.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: subscribe
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 1c9868588239e1718821a36dd6b270d6
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      EMAIL_PROVIDER: ${{ vars.EMAIL_PROVIDER || 'cloudflare' }}
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check Cloudflare token
+        id: tok
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "CLOUDFLARE_API_TOKEN secret not set — nothing to deploy"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-node@v4
+        if: steps.tok.outputs.skip != '1'
+        with:
+          node-version: "22"
+
+      - name: Create the database (first run) and write the config
+        if: steps.tok.outputs.skip != '1'
+        run: |
+          W="npx --yes wrangler@4"
+          ID=$($W d1 list --json | jq -r '.[] | select(.name=="archive-subscribers") | .uuid')
+          if [ -z "$ID" ]; then
+            $W d1 create archive-subscribers
+            ID=$($W d1 list --json | jq -r '.[] | select(.name=="archive-subscribers") | .uuid')
+          fi
+          cp wrangler.base.toml wrangler.toml
+          printf '\n[[d1_databases]]\nbinding = "DB"\ndatabase_name = "archive-subscribers"\ndatabase_id = "%s"\n' "$ID" >> wrangler.toml
+          if [ "$EMAIL_PROVIDER" = "cloudflare" ]; then printf '\n[[send_email]]\nname = "EMAIL"\n' >> wrangler.toml; fi
+          cat wrangler.toml
+
+      - name: Apply database schema
+        if: steps.tok.outputs.skip != '1'
+        run: npx --yes wrangler@4 d1 execute archive-subscribers --remote --file schema.sql
+
+      - name: Deploy worker
+        if: steps.tok.outputs.skip != '1'
+        run: |
+          npx --yes wrangler@4 deploy
+          if [ -n "$BREVO_API_KEY" ]; then echo "$BREVO_API_KEY" | npx --yes wrangler@4 secret put BREVO_API_KEY; fi
+
+      - name: Health check
+        if: steps.tok.outputs.skip != '1'
+        run: sleep 20; curl -fsS https://subscribe.drakramnadwiarticles.com/health || echo "custom domain not answering yet (DNS can take a few minutes)"
