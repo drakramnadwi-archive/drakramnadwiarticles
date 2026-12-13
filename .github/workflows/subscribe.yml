@@ -18,6 +18,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: 1c9868588239e1718821a36dd6b270d6
       BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
       EMAIL_PROVIDER: ${{ vars.EMAIL_PROVIDER || 'cloudflare' }}
+      ADMIN_EMAIL: ${{ vars.ADMIN_EMAIL }}
     defaults:
       run:
         working-directory: worker
@@ -59,6 +60,7 @@ jobs:
         run: |
           npx --yes wrangler@4 deploy
           if [ -n "$BREVO_API_KEY" ]; then echo "$BREVO_API_KEY" | npx --yes wrangler@4 secret put BREVO_API_KEY; fi
+          if [ -n "$ADMIN_EMAIL" ]; then echo "$ADMIN_EMAIL" | npx --yes wrangler@4 secret put ADMIN_EMAIL; fi
 
       - name: Health check
         if: steps.tok.outputs.skip != '1'
