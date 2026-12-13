@@ -1,2 +1,25 @@
+# Preview period: search engines stay out until the archive has been vetted.
+# Link-preview fetchers (WhatsApp, Facebook, Telegram, X, LinkedIn, Slack) may read pages so shared links show a title and image.
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Slackbot-LinkExpanding
+Allow: /
+
 User-agent: *
 Disallow: /

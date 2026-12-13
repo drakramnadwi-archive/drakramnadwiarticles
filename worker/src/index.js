@@ -65,7 +65,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const token = () => [...crypto.getRandomValues(new Uint8Array(24))].map(b => b.toString(16).padStart(2, '0')).join('');
 const site = env => (env.SITE_URL || 'https://www.drakramnadwiarticles.com').replace(/\/$/, '');
 const base = (env, req) => (env.BASE_URL || new URL(req?.url || 'https://x').origin).replace(/\/$/, '');
-const cors = env => ({ 'Access-Control-Allow-Origin': site(env), 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type', 'Vary': 'Origin' });
+const cors = env => ({ 'Access-Control-Allow-Origin': site(env), 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type', 'Vary': 'Origin' });
 const json = (env, obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json', ...cors(env) } });
 const fontFor = l => (l === 'ur' ? "'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif" : l === 'ar' ? "'Noto Naskh Arabic','Amiri',serif" : "'Open Sans',Arial,sans-serif");
 
@@ -208,10 +208,78 @@ async function subscribe(req, env) {
   return json(env, { ok: true });
 }
 
+async function report(req, env) {
+  let b;
+  try { b = await req.json(); } catch { return json(env, { ok: false }, 400); }
+  const id = Number(b.id), text = String(b.text || '').trim().slice(0, 4000), lang = String(b.lang || '').slice(0, 8);
+  const email = String(b.email || '').trim().slice(0, 254), ui = uiOf(b.ui);
+  if (!Number.isInteger(id) || !text) return json(env, { ok: false }, 400);
+  const now = Date.now(), ip = req.headers.get('cf-connecting-ip') || '?';
+  const hits = await env.DB.prepare('SELECT COUNT(*) n FROM hits WHERE ip=? AND ts>?').bind(ip, now - 3600000).first();
+  if (hits.n >= 10) return json(env, { ok: false, error: 'rate' }, 429);
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO hits(ip,ts) VALUES(?,?)').bind(ip, now),
+    env.DB.prepare('INSERT INTO reports(post_id,lang,text,email,ui,ts) VALUES(?,?,?,?,?,?)').bind(id, lang, text, email, ui, now),
+  ]);
+  if (env.ADMIN_EMAIL) {
+    const link = `${site(env)}/#a-${id}`;
+    try {
+      await sendMail(env, { to: env.ADMIN_EMAIL, subject: `Translation report: article ${id} (${lang})`,
+        text: `${text}\n\nArticle: ${link}\nLanguage tab: ${lang}\nFrom: ${email || '(no email given)'}`,
+        html: layout('en', `<p><b>Article ${id}</b>, ${esc(lang)} translation</p><blockquote style="border-left:3px solid #ffa600;margin:0;padding:6px 12px;white-space:pre-wrap" dir="auto">${esc(text)}</blockquote><p>From: ${esc(email || '(no email given)')}</p>${button(link, 'Open the article')}`) });
+    } catch (e) { console.log('report mail failed', e.message); }
+  }
+  return json(env, { ok: true });
+}
+
+async function weeklyReport(env, now) {
+  if (!env.ADMIN_EMAIL) return;
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(now)).map(x => [x.type, x.value]));
+  if (!env.FORCE_WEEKLY && (parts.weekday !== 'Mon' || +parts.hour % 24 < 8)) return;
+  const today = `${parts.year}-${parts.month}-${parts.day}`;
+  if (!env.FORCE_WEEKLY && await meta(env, 'weekly_report') === today) return;
+  await meta(env, 'weekly_report', today);
+  const wk = now - 7 * DAY, since = new Date(wk).toISOString().slice(0, 10);
+  const q = (sql, ...a) => env.DB.prepare(sql).bind(...a).all().then(r => r.results);
+  const [byFreq, byLang, newSubs, unsubs, pending, reads, top, reports] = await Promise.all([
+    q("SELECT freq k, COUNT(*) n FROM subscribers WHERE status='active' GROUP BY freq"),
+    q("SELECT lang k, COUNT(*) n FROM subscribers WHERE status='active' GROUP BY lang"),
+    q("SELECT COUNT(*) n FROM subscribers WHERE status='active' AND confirmed > ?", wk),
+    q("SELECT COUNT(*) n FROM subscribers WHERE status='unsub' AND unsubbed > ?", wk),
+    q("SELECT COUNT(*) n FROM subscribers WHERE status='pending'"),
+    q('SELECT COALESCE(SUM(n),0) n FROM reads WHERE day >= ?', since),
+    q('SELECT post_id, SUM(n) n FROM reads WHERE day >= ? GROUP BY post_id ORDER BY n DESC LIMIT 10', since),
+    q('SELECT post_id, lang, text, email FROM reports WHERE ts > ? ORDER BY ts', wk),
+  ]);
+  const total = byFreq.reduce((a, r) => a + r.n, 0);
+  const names = { post: 'each article', daily: 'daily digest', weekly: 'weekly digest', orig: 'original', en: 'English', ar: 'Arabic', ur: 'Urdu' };
+  const titles = await Promise.all(top.map(r => fetch(`${site(env)}/a/${r.post_id}/`).then(x => x.ok ? x.text() : '').then(h => (h.match(/<title>([^<]*?)(?: — [^<]*)?<\/title>/) || [, `Article ${r.post_id}`])[1]).catch(() => `Article ${r.post_id}`)));
+  const li = arr => arr.map(r => `<li>${esc(names[r.k] || r.k)}: <b>${r.n}</b></li>`).join('') || '<li>none yet</li>';
+  const html = layout('en', `<h2 style="margin:0 0 12px;font-size:20px">Weekly report — week to ${today}</h2>
+<h3 style="font-size:16px;margin:18px 0 6px">Subscribers</h3><p style="margin:0">Active: <b>${total}</b> · new this week: <b>${newSubs[0].n}</b> · unsubscribed: <b>${unsubs[0].n}</b> · awaiting confirmation: <b>${pending[0].n}</b></p>
+<ul style="margin:6px 0">${li(byFreq)}</ul><ul style="margin:6px 0">${li(byLang)}</ul>
+<h3 style="font-size:16px;margin:18px 0 6px">Most read this week</h3><p style="margin:0">Article opens: <b>${reads[0].n}</b></p>
+<ol style="margin:6px 0">${top.map((r, i) => `<li><a href="${site(env)}/a/${r.post_id}/" style="color:#212d39" dir="auto">${esc(titles[i])}</a> — ${r.n}</li>`).join('') || '<li>no reads recorded yet</li>'}</ol>
+<h3 style="font-size:16px;margin:18px 0 6px">Translation reports (${reports.length})</h3>
+${reports.map(r => `<p style="margin:6px 0"><a href="${site(env)}/#a-${r.post_id}" style="color:#212d39">Article ${r.post_id}</a> (${esc(r.lang)}): <span dir="auto">${esc(r.text.slice(0, 300))}</span></p>`).join('') || '<p style="margin:0">None this week.</p>'}
+<p style="color:#6b7280;font-size:13px;margin-top:20px">Visitor numbers (people, countries, devices) are in Cloudflare: Analytics → Web Analytics.</p>`);
+  await sendMail(env, { to: env.ADMIN_EMAIL, subject: `Archive weekly report — ${total} subscribers, ${reads[0].n} article opens`, html,
+    text: `Subscribers: ${total} active, ${newSubs[0].n} new, ${unsubs[0].n} unsubscribed.\nArticle opens this week: ${reads[0].n}.\nTranslation reports: ${reports.length}.` });
+}
+
 async function handle(req, env) {
   const url = new URL(req.url), p = url.pathname, t = url.searchParams.get('t');
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors(env) });
   if (p === '/api/subscribe' && req.method === 'POST') return subscribe(req, env);
+  if (p === '/api/hit') {
+    const id = Number(url.searchParams.get('id'));
+    if (Number.isInteger(id) && id > 0 && id < 1e9) {
+      const day = new Date().toISOString().slice(0, 10);
+      await env.DB.prepare('INSERT INTO reads(post_id,day,n) VALUES(?,?,1) ON CONFLICT(post_id,day) DO UPDATE SET n=n+1').bind(id, day).run();
+    }
+    return new Response(null, { status: 204, headers: cors(env) });
+  }
+  if (p === '/api/report' && req.method === 'POST') return report(req, env);
   if (p === '/health') return json(env, { ok: true, provider: env.EMAIL ? 'cloudflare' : env.BREVO_API_KEY ? 'brevo' : env.RESEND_API_KEY ? 'resend' : 'none' });
 
   if (p === '/confirm') {
@@ -320,12 +388,14 @@ async function sendDigests(env, now, budget) {
 async function tick(env) {
   const now = Date.now();
   await syncPosts(env, now);
+  try { await weeklyReport(env, now); } catch (e) { console.log('weekly report failed', e.message); }
   let left = BATCH;
   left -= await sendPerPost(env, now, left);
   if (left > 0) await sendDigests(env, now, left);
   await env.DB.batch([
     env.DB.prepare("DELETE FROM subscribers WHERE status='pending' AND created < ?").bind(now - 14 * DAY),
     env.DB.prepare('DELETE FROM hits WHERE ts < ?').bind(now - DAY),
+    env.DB.prepare('DELETE FROM reads WHERE day < ?').bind(new Date(now - 400 * DAY).toISOString().slice(0, 10)),
     env.DB.prepare('DELETE FROM sends WHERE ts < ?').bind(now - 60 * DAY),
     env.DB.prepare('DELETE FROM posts WHERE added < ? AND id < (SELECT MAX(id) FROM posts)').bind(now - 30 * DAY),
   ]);

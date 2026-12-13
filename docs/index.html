@@ -7,6 +7,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="claude:search" content="A searchable web archive of short articles first posted in a Telegram channel, in English, Arabic and Urdu. Readers browse by date on a month-by-month timeline, filter by topic and language, search the full text, travel back through days in a Time Machine-style stack of windows, and open any article with translations where available. Styled like a college website with a dark slate header, orange accents and right-to-left support.">
 <link rel="alternate" type="application/rss+xml" title="All articles" href="feed.xml">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#212d39">
+<meta name="description" content="Articles by Dr Mohammad Akram Nadwi in English, Arabic and Urdu, with translations, search and topic browsing.">
+<meta property="og:type" content="website"><meta property="og:title" content="Dr Mohammad Akram Nadwi — Article archive"><meta property="og:description" content="Articles in English, Arabic and Urdu, with translations, search and topic browsing.">
+<meta property="og:url" content="https://www.drakramnadwiarticles.com/"><meta property="og:image" content="https://www.drakramnadwiarticles.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +60,27 @@ h1::after{content:"";display:block;width:50px;height:3px;background:var(--acc);m
 #subdlg .go:disabled{opacity:.6;cursor:wait}#subdlg .msg{margin:14px 0 0;font-size:15px}#subdlg .msg.ok{border-inline-start:3px solid #16a34a;padding:8px 12px;background:var(--band2)}#subdlg .msg.err{color:#dc2626}
 #subdlg .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 body.ur #subdlg{font-family:"Noto Nastaliq Urdu",serif}body.ur #subdlg .opts label{line-height:2}
+.body{font-size:calc(17px*var(--fs,1))}.body[lang=ar]{font-size:calc(21px*var(--fs,1))}.body[lang=ur]{font-size:calc(20px*var(--fs,1))}
+.rbar .fs{min-width:44px;font-weight:600}
+.sharebar{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 6px;padding:14px 0;border-block:1px solid var(--line)}
+.sharebar a,.sharebar button{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px Poppins,"Noto Naskh Arabic",sans-serif;text-decoration:none;cursor:pointer}
+.sharebar .wa{background:#25d366;border-color:#25d366;color:#fff}.sharebar .tg{background:#229ed9;border-color:#229ed9;color:#fff}.sharebar .rep{margin-inline-start:auto;color:var(--mute);font-size:14px}
+.note.ok{border-inline-start-color:#16a34a}
+.related{margin-top:26px}.related h3{font-size:19px;margin:0 0 6px}.related button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;color:var(--ink);font-size:16px;cursor:pointer;line-height:1.6}.related button:hover{color:var(--acctx)}
+.related button.ur{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1}.related button.ar{font-family:"Noto Naskh Arabic",serif;font-size:18px}
+.feat{border:1px solid var(--line);border-inline-start:4px solid var(--acc);border-radius:6px;padding:16px 18px;margin-bottom:14px;background:var(--card);cursor:pointer}
+.feat .k{font:600 13px Poppins,"Noto Naskh Arabic",sans-serif;color:var(--acctx);text-transform:uppercase;letter-spacing:.04em}.feat h3{margin:6px 0;font-size:21px;line-height:1.5}.feat p{margin:0;color:var(--mute)}
+.feat h3.ur,.feat p.ur{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1}.feat h3.ar,.feat p.ar{font-family:"Noto Naskh Arabic",serif}
+.otd{margin:0 0 18px}.otd .k{font:600 13px Poppins,"Noto Naskh Arabic",sans-serif;color:var(--mute);margin-bottom:6px}.otd .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.otd button{flex:0 0 auto;max-width:280px;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:8px 12px;cursor:pointer;color:var(--ink);font-size:14px;line-height:1.5}
+.otd button b{display:block;color:var(--acctx);font-size:12px}.otd button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.otd button.ur span{font-family:"Noto Nastaliq Urdu",serif;line-height:2}.otd button.ar span{font-family:"Noto Naskh Arabic",serif}
+#themeBtn{min-width:48px;justify-content:center;font-size:18px}
+#repdlg{border:0;border-radius:8px;padding:0;width:min(480px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}#repdlg::backdrop{background:rgba(15,20,26,.6)}
+#repdlg .sh{background:var(--band);color:#fff;padding:14px 18px;border-bottom:4px solid var(--acc);display:flex;justify-content:space-between;align-items:center}#repdlg .sh h2{margin:0;font-size:18px}#repdlg .sh h2::after{display:none}
+#repdlg .sh button{background:none;border:0;color:#fff;font-size:26px;min-width:44px;min-height:44px;cursor:pointer}#repdlg form{padding:16px 18px 20px}
+#repdlg textarea,#repdlg input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:4px;padding:10px;font:15px "Open Sans",sans-serif;background:var(--bg);color:var(--ink)}#repdlg textarea{min-height:120px}
+#repdlg label{display:block;font-weight:600;margin:10px 0 4px}#repdlg .go{margin-top:16px;width:100%;min-height:48px;background:var(--acc);color:#212d39;border:0;border-radius:4px;font:600 16px Poppins,"Noto Naskh Arabic",sans-serif;cursor:pointer}
 a.homelink{color:inherit;text-decoration:none}a.homelink:hover{color:var(--acc)}
 .ui-lang button{background:none;border:0;border-radius:3px;padding:8px 12px;min-height:40px;cursor:pointer;color:#fff;font-size:15px}
 .ui-lang button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:500}
@@ -76,7 +101,7 @@ a.homelink{color:inherit;text-decoration:none}a.homelink:hover{color:var(--acc)}
  <div class="wrap">
   <div class="top">
    <div class="brand"><a href="https://www.cambridgeislamiccollege.org" target="_blank" rel="noopener"><img src="cic-logo.png" alt="Cambridge Islamic College" width="163" height="62"></a><h1><a href="#" id="homeTitle" class="homelink"><span id="t-title">Article archive</span></a><span class="sub ar" lang="ar" dir="rtl">مقالات الدكتور محمد أكرم الندوي</span></h1></div>
-   <div class="hdr-r"><button id="homeBtn" type="button" class="homebtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span id="l-home">Home</span></button><button id="subBtn" type="button" class="homebtn subbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span id="l-sub">Subscribe</span></button>
+   <div class="hdr-r"><button id="homeBtn" type="button" class="homebtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span id="l-home">Home</span></button><button id="themeBtn" type="button" class="homebtn" aria-label="Light or dark mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button id="subBtn" type="button" class="homebtn subbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span id="l-sub">Subscribe</span></button>
    <div class="ui-lang" role="group" aria-label="Interface language">
     <button data-ui="en" aria-pressed="true">English</button><button data-ui="ar" class="ar" aria-pressed="false">العربية</button><button data-ui="ur" class="ur" aria-pressed="false" style="line-height:1.4">اردو</button>
    </div></div>
@@ -88,7 +113,8 @@ a.homelink{color:inherit;text-decoration:none}a.homelink:hover{color:var(--acc)}
 
 <style>
 main{max-width:1240px;margin:0 auto;padding:20px 16px 60px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{order:0}}
+#filtBtn{display:none}@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{order:0;display:none}aside.open{display:block}#filtBtn{display:flex;align-items:center;gap:8px;justify-content:center;width:100%;min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;font:500 15px Poppins,"Noto Naskh Arabic",sans-serif;cursor:pointer}}
+#copy{display:none}
 aside h2{font-size:16px;font-weight:500;color:var(--ink);margin:22px 0 10px}
 aside h2::after{content:"";display:block;width:50px;height:1px;background:var(--acc);margin-top:6px}
 aside h2:first-child{margin-top:0}
@@ -103,7 +129,8 @@ label.tog input{width:20px;height:20px;accent-color:var(--band)}
 select{width:100%;padding:10px;border-radius:4px;border:1px solid var(--line);background:var(--card);min-height:44px;font-size:16px}
 </style>
 <main>
- <aside>
+ <button type="button" id="filtBtn" aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="l-filt">Filters and topics</span></button>
+ <aside id="filters">
   <h2 id="h-lang">Language</h2>
   <div class="chips" id="langs"></div>
   <h2 id="h-date">Jump to month</h2>
@@ -155,6 +182,9 @@ footer a{color:#d5d7d8}footer a:hover{color:var(--acc)}
 footer p{margin:4px 0}
 footer .copy{border-top:1px solid #3a3b3d;margin-top:24px;padding-top:14px;color:#adb2b5;font-size:13px}
 </style>
+<dialog id="repdlg" aria-labelledby="repttl"><div class="sh"><h2 id="repttl"></h2><button type="button" id="repx" aria-label="Close">×</button></div>
+<form id="repform"><p id="replead" style="margin:0;color:var(--mute);font-size:15px"></p><label for="reptext" id="reptextL"></label><textarea id="reptext" required dir="auto"></textarea>
+<label for="repemail" id="repemailL"></label><input type="email" id="repemail" autocomplete="email" dir="ltr"><button class="go" type="submit" id="repgo"></button><p class="msg" id="repmsg" role="status" aria-live="polite" style="margin:12px 0 0"></p></form></dialog>
 <dialog id="subdlg" aria-labelledby="subttl"><div class="sh"><h2 id="subttl">Subscribe</h2><button type="button" id="subx" aria-label="Close">×</button></div>
 <form id="subform" novalidate><p class="lead" id="sublead"></p>
 <input type="email" id="subemail" required autocomplete="email" inputmode="email" aria-labelledby="sublead" placeholder="name@example.com">
@@ -244,7 +274,7 @@ article h2.ur{line-height:1.9}
 .body a{color:var(--acctx)}
 </style>
 <div id="reader" role="dialog" aria-modal="true" aria-labelledby="atitle">
- <div class="rbar"><div class="wrap"><button id="back">← <span id="l-back">Back</span></button><span class="sp"></span><button id="prev">‹ <span id="l-prev">Older</span></button><button id="next"><span id="l-next">Newer</span> ›</button><button id="copy"><span id="l-copy">Copy link</span></button></div></div>
+ <div class="rbar"><div class="wrap"><button id="back">← <span id="l-back">Back</span></button><span class="sp"></span><button id="prev">‹ <span id="l-prev">Older</span></button><button id="next"><span id="l-next">Newer</span> ›</button><button id="fsDown" class="fs" type="button" aria-label="Smaller text">A−</button><button id="fsUp" class="fs" type="button" aria-label="Larger text">A+</button><button id="copy"><span id="l-copy">Copy link</span></button></div></div>
  <article id="art"></article>
 </div>
 
@@ -367,7 +397,7 @@ function render(){
  $('count').textContent=results.length.toLocaleString();$('countlbl').textContent=L('items');
  const active=F.lang!=='all'||F.cat||F.month||F.q;
  $('clear').hidden=!active;
- $('list').innerHTML=results.length?'':`<p class="empty">${L('empty')}</p>`;
+ $('list').innerHTML=(active||!results.length?'':featHTML())+(results.length?'':`<p class="empty">${L('empty')}</p>`);
  lastDay=null;more();
  document.querySelectorAll('#langs .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===F.lang));
  document.querySelectorAll('#topics .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===F.cat));
@@ -391,6 +421,7 @@ async function loadMonth(m){
  const d=await (await fetch(`data/m/${m}.json`)).json();
  for(const k in d.t)raw.set(+k,d.t[k]);
  for(const k in d.tr)TR[+k]=d.tr[k];
+ for(const k in (d.rel||{}))REL[+k]=d.rel[k];
 }
 const loadedM=new Set();
 // full-text search across original text and translations, using the sharded index in data/s/
@@ -444,10 +475,12 @@ async function openArticle(id,keepTab){
  const langs=['en','ar','ur'].filter(l=>l!==r[2]);
  const tabs=`<div class="tabs" role="group"><button data-t="orig" aria-pressed="${curTab==='orig'}">${L('orig')}${LANGS[r[2]]?' · '+LANGS[r[2]][UIX[ui]]:''}</button>${LANGS[r[2]]?langs.map(l=>`<button data-t="${l}" aria-pressed="${curTab===l}">${LANGS[l][UIX[ui]]}${tr[l]?'':' ·'}</button>`).join(''):''}</div>`;
  let lg=r[2],title=r[5],body=fullText(id),note='';
- if(curTab!=='orig'){lg=curTab;if(tr[curTab]){title=tr[curTab].title;body=tr[curTab].text;note=`<div class="note">${L('mt')}</div>`}else{title=r[5];body='';note=`<div class="note">${L('pending')}</div>`}}
+ if(curTab!=='orig'){lg=curTab;if(tr[curTab]){title=tr[curTab].title;body=tr[curTab].text;note=tr[curTab].rv?`<div class="note ok">✓ ${X('rv')}</div>`:`<div class="note">${L('mt')}</div>`}else{title=r[5];body='';note=`<div class="note">${L('pending')}</div>`}}
  const cls=lg==='ur'?'ur':lg==='ar'?'ar':'en-body';
  $('art').innerHTML=`<div class="ameta">${fmtDate(r[1])} · ${r[1].slice(11,16)} UTC ${r[4].map(c=>' · '+CATS[c][UIX[ui]]).join('')}</div>${tabs}<h2 id="atitle" class="${cls}" dir="auto" ${LANGS[lg]?`lang="${lg}"`:''}>${esc(title||'—')}</h2>${note}${r[7]&&curTab==='orig'?`<div class="note">${L('photos')(r[7])}</div>`:''}<div class="body ${cls}" dir="auto" ${LANGS[lg]?`lang="${lg}"`:''}>${linkify(body)}</div>`;
+ $('art').insertAdjacentHTML('beforeend',shareBar(id,title||r[5]||'')+relatedHTML(id));
  $('art').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{curTab=b.dataset.t;openArticle(id,true)});
+ hit(id);
  const pos=results.findIndex(x=>x[0]===id);
  const order=I.map(x=>x[0]);const gi=order.indexOf(id);
  $('prev').disabled=gi<=0;$('next').disabled=gi>=order.length-1;
@@ -456,7 +489,7 @@ async function openArticle(id,keepTab){
 }
 function closeReader(){$('reader').classList.remove('open');document.body.style.overflow='';cur=null}
 $('back').onclick=()=>{if(history.length>1&&location.hash.startsWith('#a-'))history.back();else{location.hash='';closeReader()}};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('l-copy').textContent=L('copied');setTimeout(()=>$('l-copy').textContent=L('copy'),1500)}catch(e){}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(cur?artUrl(cur):location.href);$('l-copy').textContent=L('copied');setTimeout(()=>$('l-copy').textContent=L('copy'),1500)}catch(e){}};
 document.addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')$('back').click();if(e.key==='ArrowLeft')$(ui==='en'?'prev':'next').click();if(e.key==='ArrowRight')$(ui==='en'?'next':'prev').click()});
 
 // ---------- time travel ----------
@@ -576,7 +609,7 @@ function subT(){return {
  en:{btn:'Subscribe',ttl:'Get new articles by email',lead:'Enter your email address. We will send you a link to confirm.',freq:'How often',post:'Each new article',daily:'Daily digest',weekly:'Weekly (Fridays)',lang:'Language',orig:'As written',en:'English',ar:'Arabic',ur:'Urdu',go:'Subscribe',sending:'Sending…',ok:'Nearly done — check your inbox for a confirmation email.',bad:'Please enter a valid email address.',rate:'Too many attempts. Please try again later.',fail:'Something went wrong. Please try again.',close:'Close'},
  ar:{btn:'اشترك',ttl:'تلقَّ المقالات الجديدة بالبريد',lead:'أدخل بريدك الإلكتروني، وسنرسل إليك رابطًا للتأكيد.',freq:'عدد الرسائل',post:'لكل مقال جديد',daily:'ملخص يومي',weekly:'أسبوعي (الجمعة)',lang:'اللغة',orig:'بلغتها الأصلية',en:'الإنجليزية',ar:'العربية',ur:'الأردية',go:'اشترك',sending:'جارٍ الإرسال…',ok:'بقيت خطوة — افتح بريدك وأكّد الاشتراك.',bad:'يرجى إدخال بريد إلكتروني صحيح.',rate:'محاولات كثيرة، حاول لاحقًا.',fail:'حدث خطأ، حاول مرة أخرى.',close:'إغلاق'},
  ur:{btn:'رکنیت',ttl:'نئے مضامین ای میل پر حاصل کریں',lead:'اپنا ای میل پتہ درج کریں، ہم تصدیق کے لیے لنک بھیجیں گے۔',freq:'کتنی بار',post:'ہر نئے مضمون پر',daily:'روزانہ خلاصہ',weekly:'ہفتہ وار (جمعہ)',lang:'زبان',orig:'اصل زبان',en:'انگریزی',ar:'عربی',ur:'اردو',go:'رکن بنیں',sending:'بھیجا جا رہا ہے…',ok:'تقریباً مکمل — تصدیقی ای میل کے لیے اپنا ان باکس دیکھیں۔',bad:'براہِ کرم درست ای میل پتہ درج کریں۔',rate:'بہت زیادہ کوششیں، بعد میں دوبارہ کوشش کریں۔',fail:'کچھ غلط ہو گیا، دوبارہ کوشش کریں۔',close:'بند کریں'}}[ui]}
-function applySubUI(){const t=subT(),g=id=>document.getElementById(id);if(!g('subform'))return;
+function applySubUI(){const t=subT(),g=id=>document.getElementById(id);if(!g('subform'))return;if(g('l-filt'))g('l-filt').textContent=X('filt');if(g('themeBtn'))applyThemeLabel();
  const keep=(n,d)=>(document.querySelector(`#subform input[name=${n}]:checked`)||{}).value||d;
  const f=keep('freq','weekly'),l=keep('lang',ui==='en'?'en':ui);
  g('l-sub').textContent=t.btn;g('subttl').textContent=t.ttl;g('sublead').textContent=t.lead;g('subfreqL').textContent=t.freq;g('sublangL').textContent=t.lang;g('subgo').textContent=t.go;g('subx').setAttribute('aria-label',t.close);
@@ -595,7 +628,65 @@ function applySubUI(){const t=subT(),g=id=>document.getElementById(id);if(!g('su
    else{msg.className='msg err';msg.textContent=j.error==='email'?t.bad:j.error==='rate'?t.rate:t.fail;$('subgo').disabled=false}}
   catch{msg.className='msg err';msg.textContent=t.fail;$('subgo').disabled=false}});
 })();
+
+// ---- sharing, reports, reading comfort, featured, stats ----
+const API='https://subscribe.drakramnadwiarticles.com', SITE='https://www.drakramnadwiarticles.com';
+const artUrl=id=>`${SITE}/a/${id}/`;
+function X(k){const t={
+ en:{rv:'Reviewed translation',share:'Share',copy:'Copy link',copied:'Copied',report:'Report a translation problem',related:'Related articles',aotd:'Article of the day',filt:'Filters and topics',otd:'On this day',repTtl:'Report a translation problem',repLead:'Tell us what is wrong. Thank you for helping improve the translations.',repText:'What is wrong?',repEmail:'Your email (optional, if you would like a reply)',repGo:'Send',repOk:'Thank you — your report has been sent.',repFail:'Could not send. Please try again.',theme:['Automatic','Dark','Light']},
+ ar:{rv:'ترجمة مراجَعة',share:'مشاركة',copy:'نسخ الرابط',copied:'تم النسخ',report:'الإبلاغ عن خطأ في الترجمة',related:'مقالات ذات صلة',aotd:'مقال اليوم',filt:'التصفية والموضوعات',otd:'في مثل هذا اليوم',repTtl:'الإبلاغ عن خطأ في الترجمة',repLead:'أخبرنا بموضع الخطأ، وشكرًا لمساعدتك في تحسين الترجمات.',repText:'ما الخطأ؟',repEmail:'بريدك الإلكتروني (اختياري إن رغبت في الرد)',repGo:'إرسال',repOk:'شكرًا لك، تم إرسال البلاغ.',repFail:'تعذّر الإرسال، حاول مرة أخرى.',theme:['تلقائي','داكن','فاتح']},
+ ur:{rv:'نظرثانی شدہ ترجمہ',share:'شیئر کریں',copy:'لنک کاپی کریں',copied:'کاپی ہو گیا',report:'ترجمے میں غلطی کی اطلاع دیں',related:'متعلقہ مضامین',aotd:'آج کا مضمون',filt:'فلٹر اور موضوعات',otd:'آج کے دن',repTtl:'ترجمے میں غلطی کی اطلاع',repLead:'بتائیں کیا غلط ہے۔ ترجموں کو بہتر بنانے میں مدد کا شکریہ۔',repText:'کیا غلط ہے؟',repEmail:'آپ کا ای میل (اختیاری، اگر جواب چاہیے)',repGo:'بھیجیں',repOk:'شکریہ — آپ کی اطلاع بھیج دی گئی۔',repFail:'بھیجا نہیں جا سکا، دوبارہ کوشش کریں۔',theme:['خودکار','گہرا','ہلکا']}}[ui];return t[k]}
+const lgCls=l=>l==='ur'?'ur':l==='ar'?'ar':'';
+const showTitle=r=>{const t=(r[9]||{})[ui];return ui!==r[2]&&t?[t,ui]:[r[5]||r[6].slice(0,90),r[2]]};
+function shareBar(id,title){const u=artUrl(id),e=encodeURIComponent;
+ return `<div class="sharebar"><a class="wa" href="https://wa.me/?text=${e(title+' '+u)}" target="_blank" rel="noopener">WhatsApp</a><a class="tg" href="https://t.me/share/url?url=${e(u)}&text=${e(title)}" target="_blank" rel="noopener">Telegram</a>`+
+ `<button type="button" data-act="copy">${X('copy')}</button>${navigator.share?`<button type="button" data-act="share">${X('share')}…</button>`:''}`+
+ (curTab!=='orig'?`<button type="button" class="rep" data-act="report">${X('report')}</button>`:'')+`</div>`}
+const REL={};
+function relatedHTML(id){const ids=(REL[id]||[]).filter(x=>byId.has(x));if(!ids.length)return '';
+ return `<div class="related"><h3>${X('related')}</h3>${ids.map(x=>{const r=byId.get(x),[t,l]=showTitle(r);return `<button type="button" data-rel="${x}" class="${lgCls(l)}" dir="auto">${esc(t)}</button>`}).join('')}</div>`}
+$('art').addEventListener('click',async e=>{const b=e.target.closest('[data-act],[data-rel]');if(!b)return;
+ if(b.dataset.rel){location.hash='a-'+b.dataset.rel;return}
+ const r=byId.get(cur);const a=b.dataset.act;
+ if(a==='copy'){try{await navigator.clipboard.writeText(artUrl(cur));b.textContent=X('copied');setTimeout(()=>b.textContent=X('copy'),1500)}catch(x){}}
+ if(a==='share'){try{await navigator.share({title:r[5]||'',url:artUrl(cur)})}catch(x){}}
+ if(a==='report')openReport()});
+const seen=new Set();function hit(id){if(seen.has(id))return;seen.add(id);try{navigator.sendBeacon(`${API}/api/hit?id=${id}`)}catch(x){}}
+// report dialog
+function openReport(){const d=$('repdlg');$('repttl').textContent=X('repTtl');$('replead').textContent=X('repLead');$('reptextL').textContent=X('repText');$('repemailL').textContent=X('repEmail');$('repgo').textContent=X('repGo');$('repmsg').textContent='';$('repgo').disabled=false;d.showModal()}
+$('repx').addEventListener('click',()=>$('repdlg').close());
+$('repform').addEventListener('submit',async e=>{e.preventDefault();const txt=$('reptext').value.trim();if(!txt){$('reptext').focus();return}
+ $('repgo').disabled=true;
+ try{const r=await fetch(`${API}/api/report`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:cur,lang:curTab,text:txt,email:$('repemail').value.trim(),ui})});
+  if(!r.ok)throw 0;$('repmsg').textContent=X('repOk');$('reptext').value='';setTimeout(()=>$('repdlg').close(),1800)}
+ catch(x){$('repmsg').textContent=X('repFail');$('repgo').disabled=false}});
+// text size
+let fs=+store.get('fs')||1;const applyFs=()=>{document.documentElement.style.setProperty('--fs',fs)};applyFs();
+$('fsUp').onclick=()=>{fs=Math.min(1.6,+(fs+.1).toFixed(2));store.set('fs',fs);applyFs()};
+$('fsDown').onclick=()=>{fs=Math.max(.8,+(fs-.1).toFixed(2));store.set('fs',fs);applyFs()};
+// theme: automatic / dark / light
+let theme=+store.get('theme')||0;function applyThemeLabel(){$('themeBtn').title=X('theme')[theme];$('themeBtn').setAttribute('aria-label',X('theme')[theme])}
+const applyTheme=()=>{document.documentElement.style.colorScheme=['','dark','light'][theme];applyThemeLabel()};applyTheme();
+$('themeBtn').onclick=()=>{theme=(theme+1)%3;store.set('theme',theme);applyTheme()};
+// article of the day + on this day (home view only)
+function featHTML(){
+ const now=new Date(),ymd=now.toISOString().slice(0,10),md=ymd.slice(5);
+ let pool=I.filter(r=>r[3]==='article'&&r[8].length>=2);if(pool.length<30)pool=I.filter(r=>r[3]==='article');
+ if(!pool.length)return '';
+ let h=0;for(const c of ymd)h=(h*31+c.charCodeAt(0))>>>0;const f=pool[h%pool.length];const [ft,fl]=showTitle(f);
+ const fex=fl===f[2]?f[6]:'';
+ let out=`<div class="feat" data-id="${f[0]}" role="link" tabindex="0"><div class="k">${X('aotd')} · ${fmtDate(f[1])}</div><h3 class="${lgCls(fl)}" dir="auto">${esc(ft)}</h3>${fex?`<p class="${lgCls(fl)}" dir="auto">${esc(fex)}</p>`:''}</div>`;
+ const od=I.filter(r=>r[1].slice(5,10)===md&&r[1].slice(0,4)<ymd.slice(0,4)&&r[3]!=='media').sort((a,b)=>b[1]<a[1]?-1:1).slice(0,8);
+ if(od.length)out+=`<div class="otd"><div class="k">${X('otd')}</div><div class="row">${od.map(r=>{const [t,l]=showTitle(r);return `<button type="button" data-id="${r[0]}" class="${lgCls(l)}"><b>${r[1].slice(0,4)}</b><span dir="auto">${esc(t)}</span></button>`}).join('')}</div></div>`;
+ return out}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.feat,.otd button');if(b){e.stopPropagation();location.hash='a-'+b.dataset.id}},true);
+$('list').addEventListener('keydown',e=>{const b=e.target.closest('.feat');if(b&&e.key==='Enter')location.hash='a-'+b.dataset.id});
+$('filtBtn').onclick=()=>{const o=$('filters').classList.toggle('open');$('filtBtn').setAttribute('aria-expanded',o)};
+// installable app
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
 }
 </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9ec95cc8dfde448fa3b9dc90041ae137"}'></script>
 </body>
 </html>

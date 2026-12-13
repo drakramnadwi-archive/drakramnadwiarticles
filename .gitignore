@@ -1,2 +1,5 @@
 work/
 .DS_Store
+# generated at build time, deployed with Pages, not kept in git
+docs/a/
+docs/sitemap.xml
