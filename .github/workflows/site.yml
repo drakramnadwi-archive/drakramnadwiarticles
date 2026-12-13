@@ -29,6 +29,17 @@ jobs:
         with:
           ref: main
 
+      - name: Apply update package (if one was uploaded)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view patch -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release download patch -p 'patch.tar.gz' -R "$GITHUB_REPOSITORY"
+            tar -xzf patch.tar.gz && rm patch.tar.gz
+            gh release delete patch --yes --cleanup-tag -R "$GITHUB_REPOSITORY"
+            echo "Applied update package"
+          fi
+
       - name: Unpack site package from the release (first run only)
         env:
           GH_TOKEN: ${{ github.token }}
