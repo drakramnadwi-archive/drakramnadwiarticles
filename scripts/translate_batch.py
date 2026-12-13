@@ -33,7 +33,27 @@ def strip_footer(t):
 
 def req(url, data=None, method=None):
     r = urllib.request.Request(url, data=data, headers=HDR, method=method)
-    return urllib.request.urlopen(r, timeout=600)
+    try:
+        return urllib.request.urlopen(r, timeout=600)
+    except urllib.error.HTTPError as e:
+        # e.g. out of API credit: never fail the site build, just try again on the next run
+        print(f'API error {e.code}: {e.read()[:300]!r} — skipping translation this run'); sys.exit(0)
+    except urllib.error.URLError as e:
+        print(f'API unreachable ({e.reason}) — skipping translation this run'); sys.exit(0)
+
+def parse(raw):
+    m = re.search(r'\{.*\}', raw, re.S)
+    if m:
+        try:
+            out = json.loads(m.group(0), strict=False)   # tolerate raw line breaks inside strings
+            return out['title'], out['text']
+        except Exception:
+            pass
+    t = re.search(r'"title"\s*:\s*"(.*?)"\s*,\s*"text"\s*:\s*"(.*)"\s*\}?\s*$', raw, re.S)
+    if t:
+        un = lambda x: x.replace('\\n', '\n').replace('\\"', '"').replace('\\\\', '\\')
+        return un(t.group(1)), un(t.group(2))
+    raise ValueError('unparseable')
 
 def save(obj, path):
     json.dump(obj, open(path, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -59,10 +79,11 @@ if state.get('batch_id'):
             if res.get('type') != 'succeeded':
                 bad += 1; continue
             raw = ''.join(c.get('text', '') for c in res['message']['content'])
-            m = re.search(r'\{.*\}', raw, re.S)
             try:
-                out = json.loads(m.group(0))
-                T.setdefault(aid, {})[tgt] = {'title': out['title'].strip(), 'text': out['text'].strip(),
+                title, text = parse(raw)
+                if res['message'].get('stop_reason') == 'max_tokens':
+                    raise ValueError('truncated')
+                T.setdefault(aid, {})[tgt] = {'title': title.strip(), 'text': text.strip(),
                                               'machine': True, 'model': MODEL}
                 ok += 1
             except Exception:

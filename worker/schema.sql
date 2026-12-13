@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS subscribers (
+  id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, freq TEXT NOT NULL, lang TEXT NOT NULL, ui TEXT NOT NULL DEFAULT 'en',
+  token TEXT UNIQUE NOT NULL, status TEXT NOT NULL, created INTEGER, confirmed INTEGER, unsubbed INTEGER,
+  mailed_at INTEGER DEFAULT 0, last_digest INTEGER);
+CREATE INDEX IF NOT EXISTS sub_status ON subscribers(status, freq);
+CREATE TABLE IF NOT EXISTS posts (id INTEGER PRIMARY KEY, added INTEGER NOT NULL, langs TEXT, data TEXT);
+CREATE INDEX IF NOT EXISTS posts_added ON posts(added);
+CREATE TABLE IF NOT EXISTS sends (sub_id INTEGER, post_id INTEGER, ts INTEGER, PRIMARY KEY(sub_id, post_id));
+CREATE TABLE IF NOT EXISTS hits (ip TEXT, ts INTEGER);
+CREATE INDEX IF NOT EXISTS hits_ip ON hits(ip, ts);
+CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);

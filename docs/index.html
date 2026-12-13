@@ -41,6 +41,21 @@ h1::after{content:"";display:block;width:50px;height:3px;background:var(--acc);m
 .hdr-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .homebtn{display:flex;align-items:center;gap:6px;background:#ffffff14;border:0;border-radius:4px;color:#fff;min-height:48px;padding:0 14px;cursor:pointer;font:500 15px Poppins,sans-serif}
 .homebtn:hover{background:#ffffff2a}
+.subbtn{background:var(--acc);color:#212d39}.subbtn:hover{background:var(--acc);filter:brightness(1.08)}
+#subdlg{border:0;border-radius:8px;padding:0;width:min(480px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#subdlg::backdrop{background:rgba(15,20,26,.6)}
+#subdlg .sh{background:var(--band);color:#fff;padding:16px 20px;border-bottom:4px solid var(--acc);display:flex;justify-content:space-between;align-items:center;gap:12px}
+#subdlg .sh h2{margin:0;font-size:19px}#subdlg .sh h2::after{display:none}
+#subdlg .sh button{background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+#subdlg form{padding:18px 20px 22px}#subdlg p.lead{margin:0 0 14px;color:var(--mute);font-size:15px}
+#subdlg input[type=email]{width:100%;box-sizing:border-box;min-height:48px;border:1px solid var(--line);border-radius:4px;padding:0 12px;font:16px "Open Sans",sans-serif;background:var(--bg);color:var(--ink);direction:ltr}
+#subdlg fieldset{border:0;margin:16px 0 0;padding:0}#subdlg legend{font-weight:600;margin-bottom:6px;font-family:Poppins,"Noto Naskh Arabic",sans-serif}
+#subdlg .opts{display:flex;flex-wrap:wrap;gap:8px}#subdlg .opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:40px;box-sizing:border-box;cursor:pointer;font-size:15px}
+#subdlg .opts label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+#subdlg .go{margin-top:20px;width:100%;min-height:50px;background:var(--acc);color:#212d39;border:0;border-radius:4px;font:600 16px Poppins,"Noto Naskh Arabic",sans-serif;cursor:pointer}
+#subdlg .go:disabled{opacity:.6;cursor:wait}#subdlg .msg{margin:14px 0 0;font-size:15px}#subdlg .msg.ok{border-inline-start:3px solid #16a34a;padding:8px 12px;background:var(--band2)}#subdlg .msg.err{color:#dc2626}
+#subdlg .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+body.ur #subdlg{font-family:"Noto Nastaliq Urdu",serif}body.ur #subdlg .opts label{line-height:2}
 a.homelink{color:inherit;text-decoration:none}a.homelink:hover{color:var(--acc)}
 .ui-lang button{background:none;border:0;border-radius:3px;padding:8px 12px;min-height:40px;cursor:pointer;color:#fff;font-size:15px}
 .ui-lang button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:500}
@@ -60,8 +75,8 @@ a.homelink{color:inherit;text-decoration:none}a.homelink:hover{color:var(--acc)}
 <header>
  <div class="wrap">
   <div class="top">
-   <div class="brand"><a href="https://www.cambridgeislamiccollege.org" target="_blank" rel="noopener"><img src="cic-logo.png" alt="Cambridge Islamic College" width="163" height="62"></a><h1><a href="#" id="homeTitle" class="homelink"><span id="t-title">Article archive</span></a><span class="sub ar" lang="ar" dir="rtl">مقالات د. محمد أكرم الندوي</span></h1></div>
-   <div class="hdr-r"><button id="homeBtn" type="button" class="homebtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span id="l-home">Home</span></button>
+   <div class="brand"><a href="https://www.cambridgeislamiccollege.org" target="_blank" rel="noopener"><img src="cic-logo.png" alt="Cambridge Islamic College" width="163" height="62"></a><h1><a href="#" id="homeTitle" class="homelink"><span id="t-title">Article archive</span></a><span class="sub ar" lang="ar" dir="rtl">مقالات الدكتور محمد أكرم الندوي</span></h1></div>
+   <div class="hdr-r"><button id="homeBtn" type="button" class="homebtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span id="l-home">Home</span></button><button id="subBtn" type="button" class="homebtn subbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span id="l-sub">Subscribe</span></button>
    <div class="ui-lang" role="group" aria-label="Interface language">
     <button data-ui="en" aria-pressed="true">English</button><button data-ui="ar" class="ar" aria-pressed="false">العربية</button><button data-ui="ur" class="ur" aria-pressed="false" style="line-height:1.4">اردو</button>
    </div></div>
@@ -140,6 +155,13 @@ footer a{color:#d5d7d8}footer a:hover{color:var(--acc)}
 footer p{margin:4px 0}
 footer .copy{border-top:1px solid #3a3b3d;margin-top:24px;padding-top:14px;color:#adb2b5;font-size:13px}
 </style>
+<dialog id="subdlg" aria-labelledby="subttl"><div class="sh"><h2 id="subttl">Subscribe</h2><button type="button" id="subx" aria-label="Close">×</button></div>
+<form id="subform" novalidate><p class="lead" id="sublead"></p>
+<input type="email" id="subemail" required autocomplete="email" inputmode="email" aria-labelledby="sublead" placeholder="name@example.com">
+<input class="hp" type="text" id="subhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<fieldset><legend id="subfreqL"></legend><div class="opts" id="subfreq"></div></fieldset>
+<fieldset><legend id="sublangL"></legend><div class="opts" id="sublang"></div></fieldset>
+<button class="go" type="submit" id="subgo"></button><p class="msg" id="submsg" role="status" aria-live="polite"></p></form></dialog>
 <footer><div class="wrap">
  <div class="cols">
   <div><h2 id="f-about">About this archive</h2><p id="f-abtx">Articles by Shaykh Dr Mohammad Akram Nadwi, first published on his Telegram channel, collected here by date and topic.</p></div>
@@ -264,7 +286,7 @@ function applyUI(){
  document.documentElement.lang=ui;document.documentElement.dir=ui==='en'?'ltr':'rtl';
  document.body.classList.toggle('ur',ui==='ur');document.body.classList.toggle('ar',ui==='ar');
  document.querySelectorAll('[data-ui]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ui===ui));
- $('t-title').textContent=L('title');$('l-home').textContent=L('home');$('q').placeholder=L('search');
+ $('t-title').textContent=L('title');$('l-home').textContent=L('home');applySubUI();$('q').placeholder=L('search');
  for(const k of ['lang','date','topic','show'])$('h-'+k).textContent=L(k);
  $('l-note').textContent=L('note');$('l-media').textContent=L('media');$('clear').textContent=L('clear');
  $('l-back').textContent=L('back');$('l-prev').textContent=L('prev');$('l-next').textContent=L('next');$('l-copy').textContent=L('copy');
@@ -548,6 +570,30 @@ addEventListener('hashchange',route);
  meta=mi;I=ix;
  for(const r of I){r._n=norm(r[5]+' '+r[6]+' '+Object.values(r[9]||{}).join(' '));byId.set(r[0],r)}
  applyUI();route();
+})();
+// ---- email subscriptions ----
+function subT(){return {
+ en:{btn:'Subscribe',ttl:'Get new articles by email',lead:'Enter your email address. We will send you a link to confirm.',freq:'How often',post:'Each new article',daily:'Daily digest',weekly:'Weekly (Fridays)',lang:'Language',orig:'As written',en:'English',ar:'Arabic',ur:'Urdu',go:'Subscribe',sending:'Sending…',ok:'Nearly done — check your inbox for a confirmation email.',bad:'Please enter a valid email address.',rate:'Too many attempts. Please try again later.',fail:'Something went wrong. Please try again.',close:'Close'},
+ ar:{btn:'اشترك',ttl:'تلقَّ المقالات الجديدة بالبريد',lead:'أدخل بريدك الإلكتروني، وسنرسل إليك رابطًا للتأكيد.',freq:'عدد الرسائل',post:'لكل مقال جديد',daily:'ملخص يومي',weekly:'أسبوعي (الجمعة)',lang:'اللغة',orig:'بلغتها الأصلية',en:'الإنجليزية',ar:'العربية',ur:'الأردية',go:'اشترك',sending:'جارٍ الإرسال…',ok:'بقيت خطوة — افتح بريدك وأكّد الاشتراك.',bad:'يرجى إدخال بريد إلكتروني صحيح.',rate:'محاولات كثيرة، حاول لاحقًا.',fail:'حدث خطأ، حاول مرة أخرى.',close:'إغلاق'},
+ ur:{btn:'رکنیت',ttl:'نئے مضامین ای میل پر حاصل کریں',lead:'اپنا ای میل پتہ درج کریں، ہم تصدیق کے لیے لنک بھیجیں گے۔',freq:'کتنی بار',post:'ہر نئے مضمون پر',daily:'روزانہ خلاصہ',weekly:'ہفتہ وار (جمعہ)',lang:'زبان',orig:'اصل زبان',en:'انگریزی',ar:'عربی',ur:'اردو',go:'رکن بنیں',sending:'بھیجا جا رہا ہے…',ok:'تقریباً مکمل — تصدیقی ای میل کے لیے اپنا ان باکس دیکھیں۔',bad:'براہِ کرم درست ای میل پتہ درج کریں۔',rate:'بہت زیادہ کوششیں، بعد میں دوبارہ کوشش کریں۔',fail:'کچھ غلط ہو گیا، دوبارہ کوشش کریں۔',close:'بند کریں'}}[ui]}
+function applySubUI(){const t=subT(),g=id=>document.getElementById(id);if(!g('subform'))return;
+ const keep=(n,d)=>(document.querySelector(`#subform input[name=${n}]:checked`)||{}).value||d;
+ const f=keep('freq','weekly'),l=keep('lang',ui==='en'?'en':ui);
+ g('l-sub').textContent=t.btn;g('subttl').textContent=t.ttl;g('sublead').textContent=t.lead;g('subfreqL').textContent=t.freq;g('sublangL').textContent=t.lang;g('subgo').textContent=t.go;g('subx').setAttribute('aria-label',t.close);
+ const opt=(n,v,lab,cur)=>`<label><input type="radio" name="${n}" value="${v}" ${v===cur?'checked':''}> ${lab}</label>`;
+ g('subfreq').innerHTML=['post','daily','weekly'].map(v=>opt('freq',v,t[v],f)).join('');
+ g('sublang').innerHTML=['orig','en','ar','ur'].map(v=>opt('lang',v,t[v],l)).join('');}
+(function(){const SUB_API='https://subscribe.drakramnadwiarticles.com/api/subscribe',d=$('subdlg'),msg=$('submsg');
+ $('subBtn').addEventListener('click',()=>{msg.textContent='';msg.className='msg';$('subgo').disabled=false;d.showModal();setTimeout(()=>$('subemail').focus(),50)});
+ $('subx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ $('subform').addEventListener('submit',async e=>{e.preventDefault();const t=subT(),em=$('subemail').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){msg.className='msg err';msg.textContent=t.bad;$('subemail').focus();return}
+  const fd=new FormData($('subform'));$('subgo').disabled=true;msg.className='msg';msg.textContent=t.sending;
+  try{const r=await fetch(SUB_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,freq:fd.get('freq'),lang:fd.get('lang'),ui,hp:$('subhp').value})});
+   const j=await r.json().catch(()=>({}));
+   if(r.ok&&j.ok){msg.className='msg ok';msg.textContent=t.ok;$('subform').reset();applySubUI()}
+   else{msg.className='msg err';msg.textContent=j.error==='email'?t.bad:j.error==='rate'?t.rate:t.fail;$('subgo').disabled=false}}
+  catch{msg.className='msg err';msg.textContent=t.fail;$('subgo').disabled=false}});
 })();
 }
 </script>

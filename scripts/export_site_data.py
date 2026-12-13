@@ -4,6 +4,7 @@ docs/data/index.json      one row per post (metadata, excerpt, translated titles
 docs/data/m/YYYY-MM.json  {"t": {id: text}, "tr": {id: {lang: {title, text}}}} per month
 docs/data/s/<key>.json    search index shards: {token: [ids]} (original text + translations)
 docs/data/s/keys.json     list of shard keys
+docs/data/latest.json     latest 60 articles/notes with per-language titles and excerpts (read by the email worker)
 docs/feed*.xml            RSS feeds (all languages + one per language)
 """
 import json, re, sys, os, collections, shutil, unicodedata
@@ -101,9 +102,18 @@ json.dump(sorted(by_key), open(f'{site}/data/s/keys.json', 'w', encoding='utf-8'
 meta = {'months': sorted(shards.keys()), 'count': len(index), 'updated': A[-1]['date'][:10]}
 json.dump(meta, open(f'{site}/data/meta.json', 'w', encoding='utf-8'), **J)
 
+# latest posts for the email subscription worker
+latest = []
+for a, text, tr in reversed(posts[-60:]):
+    v = {'o': {'title': a['title'] or excerpt(text, '', 80), 'ex': excerpt(text, a['title'], 400)}}
+    for l, t in tr.items():
+        v[l] = {'title': t['title'], 'ex': excerpt(t['text'], t['title'], 400)}
+    latest.append({'id': a['id'], 'date': a['date'][:16], 'lang': a['lang'], 'kind': a['kind'], 'v': v})
+json.dump(latest, open(f'{site}/data/latest.json', 'w', encoding='utf-8'), **J)
+
 # RSS feeds: latest 50 articles and notes, full text included
 TITLE = {'': 'Dr Mohammad Akram Nadwi — articles', 'en': 'Dr Mohammad Akram Nadwi — English articles',
-         'ar': 'مقالات د. محمد أكرم الندوي', 'ur': 'ڈاکٹر محمد اکرم ندوی — اردو مضامین'}
+         'ar': 'مقالات الدكتور محمد أكرم الندوي', 'ur': 'ڈاکٹر محمد اکرم ندوی — اردو مضامین'}
 def feed(lang):
     items = [p for p in reversed(posts) if not lang or p[0]['lang'] == lang][:50]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',

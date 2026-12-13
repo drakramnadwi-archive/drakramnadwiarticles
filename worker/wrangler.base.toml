@@ -1,0 +1,17 @@
+name = "archive-subscribe"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[vars]
+SITE_URL = "https://www.drakramnadwiarticles.com"
+BASE_URL = "https://subscribe.drakramnadwiarticles.com"
+FROM_EMAIL = "updates@drakramnadwiarticles.com"
+FROM_NAME = "Dr Akram Nadwi Articles"
+
+[[routes]]
+pattern = "subscribe.drakramnadwiarticles.com"
+custom_domain = true
