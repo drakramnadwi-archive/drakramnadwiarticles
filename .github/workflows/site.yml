@@ -6,7 +6,7 @@ on:
   release:
     types: [published]
   schedule:
-    - cron: "17 2 * * *"   # every night, 02:17 UTC
+    - cron: "17 */3 * * *"   # every 3 hours: new posts + collect translation batches
   workflow_dispatch:
 
 permissions:
@@ -60,9 +60,9 @@ jobs:
         if: github.event_name != 'push'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          TRANSLATE_BUDGET_CHARS: ${{ vars.TRANSLATE_BUDGET_CHARS || '300000' }}
+          TRANSLATE_BUDGET_CHARS: ${{ vars.TRANSLATE_BUDGET_CHARS || '60000000' }}
           TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL || 'claude-sonnet-5-5' }}
-        run: python scripts/translate.py work/tagged.json data/translations.json
+        run: python scripts/translate_batch.py work/tagged.json data/translations.json
 
       - name: Export site data
         run: python scripts/export_site_data.py work/tagged.json data/translations.json docs
@@ -73,6 +73,7 @@ jobs:
           git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
           git add -A
           git diff --cached --quiet || git commit -q -m "Update archive $(date -u +%F)"
+          git pull -q --rebase -X theirs origin main
           git push
 
       - uses: actions/configure-pages@v5
