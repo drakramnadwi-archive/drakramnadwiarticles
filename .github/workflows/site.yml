@@ -1,0 +1,83 @@
+name: Update and publish
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  schedule:
+    - cron: "17 2 * * *"   # every night, 02:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack site package from the release (first run only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f data/raw_posts.json ]; then
+            gh release download package -p 'site.tar.xz.part-*' -R "$GITHUB_REPOSITORY"
+            cat site.tar.xz.part-* | tar -xJf -
+            cp -R akram-nadwi-archive/. .
+            rm -rf akram-nadwi-archive site.tar.xz.part-*
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install --quiet beautifulsoup4 lxml
+
+      - name: Fetch new channel posts
+        if: github.event_name != 'push'
+        run: python scripts/fetch_telegram.py data/raw_posts.json
+
+      - name: Build articles
+        run: |
+          mkdir -p work
+          python scripts/build_articles.py data/raw_posts.json work/articles.json
+          python scripts/categorize.py work/articles.json work/tagged.json
+
+      - name: Translate missing languages
+        if: github.event_name != 'push'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TRANSLATE_BUDGET_CHARS: ${{ vars.TRANSLATE_BUDGET_CHARS || '300000' }}
+          TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL || 'claude-sonnet-5-5' }}
+        run: python scripts/translate.py work/tagged.json data/translations.json
+
+      - name: Export site data
+        run: python scripts/export_site_data.py work/tagged.json data/translations.json docs
+
+      - name: Commit changes
+        run: |
+          git config user.name "archive-bot"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "Update archive $(date -u +%F)"
+          git push
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
