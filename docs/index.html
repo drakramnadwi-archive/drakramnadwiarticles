@@ -38,6 +38,10 @@ h1{margin:0;font:500 clamp(24px,3.4vw,34px)/1.15 Poppins,sans-serif}
 h1 .sub{display:block;font:400 16px/1.5 "Noto Naskh Arabic",serif;color:#d5d7d8;margin-top:4px}
 h1::after{content:"";display:block;width:50px;height:3px;background:var(--acc);margin-top:8px}
 .ui-lang{display:flex;gap:4px;background:#ffffff14;border-radius:4px;padding:4px}
+.hdr-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.homebtn{display:flex;align-items:center;gap:6px;background:#ffffff14;border:0;border-radius:4px;color:#fff;min-height:48px;padding:0 14px;cursor:pointer;font:500 15px Poppins,sans-serif}
+.homebtn:hover{background:#ffffff2a}
+a.homelink{color:inherit;text-decoration:none}a.homelink:hover{color:var(--acc)}
 .ui-lang button{background:none;border:0;border-radius:3px;padding:8px 12px;min-height:40px;cursor:pointer;color:#fff;font-size:15px}
 .ui-lang button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:500}
 .searchrow{margin-top:18px;display:flex;gap:8px}
@@ -56,10 +60,11 @@ h1::after{content:"";display:block;width:50px;height:3px;background:var(--acc);m
 <header>
  <div class="wrap">
   <div class="top">
-   <div class="brand"><a href="https://www.cambridgeislamiccollege.org" target="_blank" rel="noopener"><img src="cic-logo.png" alt="Cambridge Islamic College" width="163" height="62"></a><h1><span id="t-title">Article archive</span><span class="sub ar" lang="ar" dir="rtl">مقالات د. محمد أكرم الندوي</span></h1></div>
+   <div class="brand"><a href="https://www.cambridgeislamiccollege.org" target="_blank" rel="noopener"><img src="cic-logo.png" alt="Cambridge Islamic College" width="163" height="62"></a><h1><a href="#" id="homeTitle" class="homelink"><span id="t-title">Article archive</span></a><span class="sub ar" lang="ar" dir="rtl">مقالات د. محمد أكرم الندوي</span></h1></div>
+   <div class="hdr-r"><button id="homeBtn" type="button" class="homebtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span id="l-home">Home</span></button>
    <div class="ui-lang" role="group" aria-label="Interface language">
     <button data-ui="en" aria-pressed="true">English</button><button data-ui="ar" class="ar" aria-pressed="false">العربية</button><button data-ui="ur" class="ur" aria-pressed="false" style="line-height:1.4">اردو</button>
-   </div>
+   </div></div>
   </div>
   <div class="searchrow"><input id="q" type="search" dir="auto" autocomplete="off" placeholder="Search titles and full text in any language…" aria-label="Search"><button id="tmbtn" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg><span id="l-tm">Time travel</span></button></div>
   <div id="tl"><div class="bars" id="bars"></div><div class="yrs" id="yrs"></div><div id="tlinfo"></div></div>
@@ -98,7 +103,10 @@ select{width:100%;padding:10px;border-radius:4px;border:1px solid var(--line);ba
 <style>
 .status{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:8px}
 .status b{color:var(--ink);font-size:20px;font-weight:600}
-#clear{background:none;border:0;color:var(--acctx);cursor:pointer;min-height:40px;padding:0 4px;font-weight:500}
+#clear{background:var(--acc);border:0;color:#fff;cursor:pointer;min-height:40px;padding:0 14px;border-radius:4px;font:500 14px Poppins,sans-serif}
+.active{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.active button{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--acc);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.active button b{color:var(--acctx);font-weight:600}
 #prog{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:10px}#prog i{display:block;height:100%;width:0;background:var(--acc)}
 .day{font:500 14px Poppins,sans-serif;color:var(--ink);margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .item{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-inline-start:3px solid transparent;border-radius:4px;padding:14px 16px;margin-bottom:8px;cursor:pointer}
@@ -116,6 +124,7 @@ mark{background:#ffe2a8;color:#191b1c;border-radius:3px;padding:0 1px}
 </style>
  <section aria-live="polite">
   <div class="status"><span><b id="count">…</b> <span id="countlbl">items</span></span><span id="ftxt"></span><button id="clear" hidden>Clear filters</button></div>
+  <div id="active" class="active" hidden></div>
   <div id="prog" hidden><i></i></div>
   <div id="list"><p class="empty">Loading the archive…</p></div>
   <div id="more"></div>
@@ -220,9 +229,9 @@ article h2.ur{line-height:1.9}
 <script>
 {
 const UI={
- en:{title:'Article archive',search:'Search titles and full text in any language…',lang:'Language',date:'Jump to month',topic:'Topics',show:'Show',note:'Short notes and quotes',media:'Photos and link posts',items:'items',clear:'Clear filters',all:'All',anym:'All months',back:'Back',prev:'Older',next:'Newer',copy:'Copy link',copied:'Copied',orig:'Original',pending:'No translation yet for this language. It will appear here once it has been produced and reviewed.',mt:'Machine translation — not yet reviewed. Read the original for the authoritative text.',photos:n=>`${n} photo${n>1?'s':''} in the original post (not in this preview)`,loading:p=>`Searching full text… ${p}%`,searching:'Searching all languages…',empty:'Nothing matches these filters.',tl:'Posts per month — click a bar to open that month',prev2:'Preview',prevtx:'Under review — not yet public',untagged:'Untagged'},
- ar:{title:'أرشيف المقالات',search:'ابحث في العناوين والنصوص بأي لغة…',lang:'اللغة',date:'الانتقال إلى شهر',topic:'الموضوعات',show:'عرض',note:'الخواطر والاقتباسات القصيرة',media:'الصور والروابط',items:'عنصرًا',clear:'مسح عوامل التصفية',all:'الكل',anym:'كل الشهور',back:'رجوع',prev:'الأقدم',next:'الأحدث',copy:'نسخ الرابط',copied:'تم النسخ',orig:'الأصل',pending:'لا توجد ترجمة لهذه اللغة بعد، وستظهر هنا بعد إعدادها ومراجعتها.',mt:'ترجمة آلية لم تُراجع بعد، والنص المعتمد هو الأصل.',photos:n=>`${n} صورة في المنشور الأصلي (غير معروضة في هذه النسخة)`,loading:p=>`جارٍ البحث في النصوص الكاملة… ${p}%`,searching:'جارٍ البحث في كل اللغات…',empty:'لا توجد نتائج مطابقة.',tl:'عدد المنشورات في كل شهر — اضغط على عمود لفتح الشهر',prev2:'نسخة تجريبية',prevtx:'قيد المراجعة — غير منشورة بعد',untagged:'بلا تصنيف'},
- ur:{title:'مضامین کا آرکائیو',search:'کسی بھی زبان میں عنوان اور مکمل متن تلاش کریں…',lang:'زبان',date:'مہینہ منتخب کریں',topic:'موضوعات',show:'دکھائیں',note:'مختصر تحریریں اور اقتباسات',media:'تصاویر اور لنک',items:'تحریریں',clear:'فلٹر ختم کریں',all:'سب',anym:'تمام مہینے',back:'واپس',prev:'پرانا',next:'نیا',copy:'لنک کاپی کریں',copied:'کاپی ہو گیا',orig:'اصل',pending:'اس زبان میں ابھی ترجمہ دستیاب نہیں۔ تیار اور نظرثانی ہونے کے بعد یہاں دکھایا جائے گا۔',mt:'مشینی ترجمہ — ابھی نظرثانی نہیں ہوئی۔ مستند متن اصل ہی ہے۔',photos:n=>`اصل پوسٹ میں ${n} تصاویر (اس نمونے میں شامل نہیں)`,loading:p=>`مکمل متن میں تلاش… ${p}%`,searching:'تمام زبانوں میں تلاش…',empty:'ان فلٹرز سے کوئی نتیجہ نہیں ملا۔',tl:'ہر مہینے کی پوسٹس — مہینہ کھولنے کے لیے کالم پر کلک کریں',prev2:'آزمائشی نسخہ',prevtx:'زیرِ نظرثانی — ابھی عام نہیں',untagged:'بغیر زمرہ'}
+ en:{title:'Article archive',home:'Home',clear:'← All posts',search:'Search titles and full text in any language…',lang:'Language',date:'Jump to month',topic:'Topics',show:'Show',note:'Short notes and quotes',media:'Photos and link posts',items:'items',all:'All',anym:'All months',back:'Back',prev:'Older',next:'Newer',copy:'Copy link',copied:'Copied',orig:'Original',pending:'No translation yet for this language. It will appear here once it has been produced and reviewed.',mt:'Machine translation — not yet reviewed. Read the original for the authoritative text.',photos:n=>`${n} photo${n>1?'s':''} in the original post (not in this preview)`,loading:p=>`Searching full text… ${p}%`,searching:'Searching all languages…',empty:'Nothing matches these filters.',tl:'Posts per month — click a bar to open that month',prev2:'Preview',prevtx:'Under review — not yet public',untagged:'Untagged'},
+ ar:{title:'أرشيف المقالات',home:'الرئيسية',clear:'كل المنشورات →',search:'ابحث في العناوين والنصوص بأي لغة…',lang:'اللغة',date:'الانتقال إلى شهر',topic:'الموضوعات',show:'عرض',note:'الخواطر والاقتباسات القصيرة',media:'الصور والروابط',items:'عنصرًا',all:'الكل',anym:'كل الشهور',back:'رجوع',prev:'الأقدم',next:'الأحدث',copy:'نسخ الرابط',copied:'تم النسخ',orig:'الأصل',pending:'لا توجد ترجمة لهذه اللغة بعد، وستظهر هنا بعد إعدادها ومراجعتها.',mt:'ترجمة آلية لم تُراجع بعد، والنص المعتمد هو الأصل.',photos:n=>`${n} صورة في المنشور الأصلي (غير معروضة في هذه النسخة)`,loading:p=>`جارٍ البحث في النصوص الكاملة… ${p}%`,searching:'جارٍ البحث في كل اللغات…',empty:'لا توجد نتائج مطابقة.',tl:'عدد المنشورات في كل شهر — اضغط على عمود لفتح الشهر',prev2:'نسخة تجريبية',prevtx:'قيد المراجعة — غير منشورة بعد',untagged:'بلا تصنيف'},
+ ur:{title:'مضامین کا آرکائیو',home:'ہوم',clear:'تمام تحریریں →',search:'کسی بھی زبان میں عنوان اور مکمل متن تلاش کریں…',lang:'زبان',date:'مہینہ منتخب کریں',topic:'موضوعات',show:'دکھائیں',note:'مختصر تحریریں اور اقتباسات',media:'تصاویر اور لنک',items:'تحریریں',all:'سب',anym:'تمام مہینے',back:'واپس',prev:'پرانا',next:'نیا',copy:'لنک کاپی کریں',copied:'کاپی ہو گیا',orig:'اصل',pending:'اس زبان میں ابھی ترجمہ دستیاب نہیں۔ تیار اور نظرثانی ہونے کے بعد یہاں دکھایا جائے گا۔',mt:'مشینی ترجمہ — ابھی نظرثانی نہیں ہوئی۔ مستند متن اصل ہی ہے۔',photos:n=>`اصل پوسٹ میں ${n} تصاویر (اس نمونے میں شامل نہیں)`,loading:p=>`مکمل متن میں تلاش… ${p}%`,searching:'تمام زبانوں میں تلاش…',empty:'ان فلٹرز سے کوئی نتیجہ نہیں ملا۔',tl:'ہر مہینے کی پوسٹس — مہینہ کھولنے کے لیے کالم پر کلک کریں',prev2:'آزمائشی نسخہ',prevtx:'زیرِ نظرثانی — ابھی عام نہیں',untagged:'بغیر زمرہ'}
 };
 const LANGS={en:['English','الإنجليزية','انگریزی'],ar:['Arabic','العربية','عربی'],ur:['Urdu','الأردية','اردو']};
 const CATS={quran:['Qur’an & Tafsir','القرآن والتفسير','قرآن و تفسیر'],hadith:['Hadith & Sunnah','الحديث والسنة','حدیث و سنت'],fiqh:['Fiqh & Rulings','الفقه والأحكام','فقہ و احکام'],aqidah:['Belief & Theology','العقيدة والفكر','عقیدہ و فکر'],seerah:['Seerah & History','السيرة والتاريخ','سیرت و تاریخ'],scholars:['Scholars & Obituaries','أعلام وتراجم','علماء و تذکرے'],travel:['Travel Diaries','الرحلات','سفرنامے'],spirituality:['Spirituality & Character','التزكية والأخلاق','تزکیہ و اخلاق'],family:['Women, Family & Society','المرأة والأسرة والمجتمع','خواتین، خاندان و معاشرہ'],education:['Knowledge & Education','العلم والتعليم','علم و تعلیم'],language:['Language & Literature','اللغة والأدب','زبان و ادب'],contemporary:['Ummah & Current Affairs','قضايا الأمة المعاصرة','امت اور عصری مسائل'],events:['Courses & Announcements','الدورات والإعلانات','کورسز و اعلانات']};
@@ -255,7 +264,7 @@ function applyUI(){
  document.documentElement.lang=ui;document.documentElement.dir=ui==='en'?'ltr':'rtl';
  document.body.classList.toggle('ur',ui==='ur');document.body.classList.toggle('ar',ui==='ar');
  document.querySelectorAll('[data-ui]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ui===ui));
- $('t-title').textContent=L('title');$('q').placeholder=L('search');
+ $('t-title').textContent=L('title');$('l-home').textContent=L('home');$('q').placeholder=L('search');
  for(const k of ['lang','date','topic','show'])$('h-'+k).textContent=L(k);
  $('l-note').textContent=L('note');$('l-media').textContent=L('media');$('clear').textContent=L('clear');
  $('l-back').textContent=L('back');$('l-prev').textContent=L('prev');$('l-next').textContent=L('next');$('l-copy').textContent=L('copy');
@@ -322,8 +331,17 @@ function card(r){
  return `<button class="item" data-id="${r[0]}"><h3 class="${cls}" dir="auto" ${lg?`lang="${lg}"`:''}>${hl(title)}</h3>${ex&&ex!==title?`<p class="${cls}" dir="auto" ${lg?`lang="${lg}"`:''}>${hl(ex)}</p>`:''}<span class="meta">${lg&&LANGS[lg]?`<span class="tag l">${LANGS[lg][UIX[ui]]}</span>`:''}${r[4].map(c=>`<span class="tag">${CATS[c][UIX[ui]]}</span>`).join('')}${r[8].length?`<span class="tag tr">+ ${r[8].map(l=>LANGS[l][UIX[ui]]).join(', ')}</span>`:''}</span></button>`;
 }
 
+function activeChips(){
+ const c=[];
+ if(F.q)c.push(['q','“'+F.q+'”']);
+ if(F.cat)c.push(['cat',CATS[F.cat][UIX[ui]]]);
+ if(F.lang!=='all')c.push(['lang',LANGS[F.lang][UIX[ui]]]);
+ if(F.month)c.push(['month',fmtMonth(F.month)]);
+ $('active').hidden=!c.length;
+ $('active').innerHTML=c.map(([k,v])=>`<button type="button" data-k="${k}">${esc(v)} <b aria-hidden="true">✕</b></button>`).join('');
+}
 function render(){
- filter();shown=0;
+ filter();shown=0;activeChips();
  $('count').textContent=results.length.toLocaleString();$('countlbl').textContent=L('items');
  const active=F.lang!=='all'||F.cat||F.month||F.q;
  $('clear').hidden=!active;
@@ -382,7 +400,13 @@ $('month').addEventListener('change',e=>{F.month=e.target.value||null;render();$
 $('bars').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;F.month=F.month===b.dataset.m?null:b.dataset.m;render();location.hash=F.month?'m-'+F.month:'';});
 $('k-note').addEventListener('change',e=>{F.note=e.target.checked;drawFilters();drawTimeline();render()});
 $('k-media').addEventListener('change',e=>{F.media=e.target.checked;drawFilters();drawTimeline();render()});
-$('clear').addEventListener('click',()=>{Object.assign(F,{lang:'all',cat:null,month:null,q:''});hits=null;$('q').value='';drawFilters();drawTimeline();render();history.replaceState(null,'',location.pathname)});
+function goHome(){Object.assign(F,{lang:'all',cat:null,month:null,q:''});hits=null;$('q').value='';closeReader();if(typeof closeTM==='function')closeTM();try{history.replaceState(null,'',location.pathname)}catch(e){}drawFilters();drawTimeline();render();scrollTo({top:0})}
+$('clear').addEventListener('click',goHome);
+$('homeBtn').addEventListener('click',goHome);
+$('homeTitle').addEventListener('click',e=>{e.preventDefault();goHome()});
+$('active').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
+ if(k==='q'){F.q='';hits=null;$('q').value=''}else if(k==='cat')F.cat=null;else if(k==='lang')F.lang='all';else if(k==='month'){F.month=null;try{history.replaceState(null,'',location.pathname)}catch(e){}}
+ drawFilters();drawTimeline();render()});
 document.querySelectorAll('.ui-lang').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('[data-ui]');if(!b)return;ui=b.dataset.ui;store.set('ui',ui);applyUI();if(cur)openArticle(cur,true)}));
 $('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)location.hash='a-'+b.dataset.id});
 
